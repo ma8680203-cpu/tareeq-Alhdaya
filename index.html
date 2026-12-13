@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#073d32">
+<meta name="description" content="الطريق للهدايا - القرآن الكريم والأذكار ومواقيت الصلاة والأدعية">
+<title>الطريق للهدايا | نورٌ لحياتك</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap');
+:root{--green:#073d32;--green2:#0d5948;--green3:#14745b;--gold:#d8b45a;--gold2:#f1d98f;--cream:#f7f4eb;--ink:#18342c;--muted:#6b7d73;--white:#fff;--shadow:0 14px 40px #062b2017}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:'Cairo',sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}
+.topbar{background:#052e27;color:#e9dfbf;text-align:center;padding:8px 14px;font-size:12px;letter-spacing:.3px}
+header{background:linear-gradient(120deg,#052e27,#0d5948);color:white;position:relative;overflow:hidden}
+header:after{content:"۞";position:absolute;left:5%;top:-65px;font:220px 'Amiri';color:#ffffff0b}
+.nav{max-width:1180px;margin:auto;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px;position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px}
+.logo{width:46px;height:46px;border:1px solid var(--gold);border-radius:15px;display:grid;place-items:center;color:var(--gold2);font:30px 'Amiri'}
+.navlinks{display:flex;gap:18px;flex-wrap:wrap}.navlinks a{color:#e8eee9;text-decoration:none;font-size:13px}.navlinks a:hover{color:var(--gold2)}
+.hero{max-width:1180px;margin:auto;padding:66px 22px 78px;position:relative;z-index:1;text-align:center}
+.eyebrow{color:var(--gold2);font-size:13px;letter-spacing:1px}.hero h1{font:700 clamp(34px,6vw,58px) 'Amiri',serif;margin:12px 0;color:#fff}
+.hero p{max-width:650px;margin:0 auto 25px;color:#d5e2db;line-height:2;font-size:15px}
+.hero-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.btn{border:0;border-radius:12px;padding:12px 20px;background:var(--gold);color:#17382e;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.outline{background:transparent;border:1px solid #d8b45a;color:var(--gold2)}
+main{max-width:1180px;margin:auto;padding:30px 22px 70px}
+.date-strip{margin-top:-48px;position:relative;z-index:2;background:white;border:1px solid #eee5d0;border-radius:18px;box-shadow:var(--shadow);padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.date-strip strong{color:var(--green)}.date-strip span{color:var(--muted);font-size:13px}
+.section-title{margin:48px 0 18px;display:flex;align-items:end;justify-content:space-between;gap:12px}
+.section-title h2{margin:0;color:var(--green);font:700 30px 'Amiri',serif}.section-title p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{background:white;border:1px solid #eee9dc;border-radius:18px;padding:20px;box-shadow:0 5px 18px #102f2010;min-height:145px}
+.card .ico{width:42px;height:42px;display:grid;place-items:center;background:#eaf3ed;color:var(--green);border-radius:13px;font-size:22px;margin-bottom:12px}
+.card h3{margin:0 0 5px;color:var(--green);font-size:16px}.card p{margin:0;color:var(--muted);font-size:12px;line-height:1.8}
+.panel{background:white;border:1px solid #eee9dc;border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:15px}
+.panel h3{margin:0;color:var(--green);font:700 24px 'Amiri',serif}
+select,input{border:1px solid #dce5dc;border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink);max-width:100%}
+.prayer-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.prayer{background:#f5f8f4;border-radius:14px;padding:15px 8px;text-align:center}
+.prayer b{display:block;color:var(--green);font-size:14px}.prayer span{font-size:17px;font-weight:800;color:#a17d2d;display:block;margin-top:5px}
+.note{font-size:12px;color:var(--muted);line-height:1.8;margin:12px 0 0}
+.quran-controls{display:flex;gap:10px;flex-wrap:wrap}.quran-text{font:24px/2.2 'Amiri',serif;text-align:center;color:#173c30;padding:18px 8px}
+.ayah{padding:12px 4px;border-bottom:1px solid #eee9dc}.ayah:last-child{border:0}.ayah-num{color:#a17d2d;font-size:15px}
+.azkar-list{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.zikr{background:#f8faf7;border:1px solid #e5ece4;border-radius:15px;padding:16px}
+.zikr .arabic{font:22px/2 'Amiri',serif;color:#174b3b}.zikr small{color:var(--muted)}
+.counter{text-align:center;background:linear-gradient(145deg,#073d32,#0e654e);color:white;border-radius:20px;padding:28px}
+.counter .number{font:700 60px 'Cairo';color:var(--gold2);margin:10px}
+.counter button{border:1px solid #d8b45a;background:#d8b45a;color:#143a2e;border-radius:50%;width:82px;height:82px;font-size:25px;font-weight:800}
+.counter .reset{background:transparent;color:white;border-radius:10px;width:auto;height:auto;padding:9px 15px;font-size:13px;margin-right:10px}
+.names-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.name-item{padding:15px;text-align:center;background:#f5f8f4;border-radius:13px}.name-item b{display:block;font:24px 'Amiri';color:var(--green)}.name-item span{font-size:12px;color:var(--muted)}
+.dua{font:22px/2 'Amiri';padding:15px;border-bottom:1px solid #eee9dc}.dua:last-child{border:0}
+.hadith{padding:17px;background:#f7f8f3;border-radius:14px;margin-bottom:12px}.hadith p{font:21px/2 'Amiri';margin:0 0 7px}.hadith small{color:#98742e}
+footer{background:#052e27;color:#dce7df;text-align:center;padding:30px 18px}footer strong{color:var(--gold2)}footer p{font-size:12px;line-height:2;color:#b9c9c0}
+.hidden{display:none!important}.status{font-size:12px;color:var(--muted);margin-top:8px}
+@media(max-width:850px){.cards{grid-template-columns:repeat(2,1fr)}.names-grid{grid-template-columns:repeat(3,1fr)}.navlinks{display:none}}
+@media(max-width:560px){main{padding:22px 14px 50px}.hero{padding:48px 16px 70px}.cards{gap:9px}.card{padding:15px;min-height:130px}.prayer-grid{grid-template-columns:repeat(2,1fr)}.azkar-list{grid-template-columns:1fr}.names-grid{grid-template-columns:repeat(2,1fr)}.date-strip{margin-top:-40px}.section-title h2{font-size:26px}}
+</style>
+</head>
+<body>
+<div class="topbar">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيمِ · اجعل يومك عامرًا بذكر الله</div>
+<header>
+  <nav class="nav">
+    <div class="brand"><div class="logo">۞</div><span>الطريق للهدايا</span></div>
+    <div class="navlinks"><a href="#quran">القرآن</a><a href="#prayer">الصلاة</a><a href="#azkar">الأذكار</a><a href="#tasbeeh">السبحة</a><a href="#hadith">الأحاديث</a><a href="#dua">الأدعية</a></div>
+  </nav>
+  <section class="hero">
+    <div class="eyebrow">طُمَأْنِينَةٌ لِلْقَلْبِ وَنُورٌ لِلرُّوحِ</div>
+    <h1>الطريق للهدايا</h1>
+    <p>مساحة إيمانية تجمع لك القرآن الكريم، والأذكار، ومواقيت الصلاة، والأدعية؛ لتكون أقرب إلى الله في كل يوم.</p>
+    <div class="hero-actions"><a class="btn" href="#quran">اقرأ القرآن الكريم</a><a class="btn outline" href="#azkar">ابدأ بالأذكار</a></div>
+  </section>
+</header>
+<main>
+  <div class="date-strip">
+    <div><strong id="gregDate">...</strong><br><span>التاريخ الميلادي</span></div>
+    <div><strong id="hijriDate">...</strong><br><span>التاريخ الهجري التقريبي</span></div>
+    <div><strong id="greeting">أهلاً بك</strong><br><span>نسأل الله أن ينفعك بهذا العمل</span></div>
+  </div>
+
+  <div class="section-title"><div><h2>أبواب الخير</h2><p>اختر القسم الذي تريد زيارته</p></div></div>
+  <div class="cards">
+    <a class="card" href="#quran" style="text-decoration:none"><div class="ico">۞</div><h3>القرآن الكريم</h3><p>تصفح سور القرآن الكريم واقرأ الآيات.</p></a>
+    <a class="card" href="#prayer" style="text-decoration:none"><div class="ico">☼</div><h3>مواقيت الصلاة</h3><p>تعرف على مواقيت الصلوات الخمس.</p></a>
+    <a class="card" href="#azkar" style="text-decoration:none"><div class="ico">❁</div><h3>الأذكار</h3><p>أذكار الصباح والمساء وأذكار متنوعة.</p></a>
+    <a class="card" href="#tasbeeh" style="text-decoration:none"><div class="ico">◉</div><h3>السبحة الإلكترونية</h3><p>عداد بسيط للتسبيح والاستغفار.</p></a>
+    <a class="card" href="#hadith" style="text-decoration:none"><div class="ico">۩</div><h3>الأحاديث النبوية</h3><p>أحاديث مختارة مع ذكر المصدر.</p></a>
+    <a class="card" href="#names" style="text-decoration:none"><div class="ico">✧</div><h3>أسماء الله الحسنى</h3><p>تعرّف على أسماء الله الحسنى.</p></a>
+    <a class="card" href="#dua" style="text-decoration:none"><div class="ico">♡</div><h3>الأدعية</h3><p>أدعية من القرآن الكريم والسنة.</p></a>
+    <a class="card" href="#calendar" style="text-decoration:none"><div class="ico">☾</div><h3>التقويم الهجري</h3><p>اعرف التاريخ الهجري اليوم.</p></a>
+  </div>
+
+  <section id="prayer">
+    <div class="section-title"><div><h2>مواقيت الصلاة</h2><p>مواعيد الصلاة حسب المدينة وطريقة الحساب</p></div></div>
+    <div class="panel">
+      <div class="panel-head"><h3>صلاتك نور يومك</h3><div><input id="city" value="Suez" aria-label="المدينة" placeholder="المدينة"><button class="btn" id="loadPrayer">تحديث</button></div></div>
+      <div class="prayer-grid" id="prayerTimes"><div class="prayer"><b>الفجر</b><span>--:--</span></div><div class="prayer"><b>الشروق</b><span>--:--</span></div><div class="prayer"><b>الظهر</b><span>--:--</span></div><div class="prayer"><b>العصر</b><span>--:--</span></div><div class="prayer"><b>المغرب</b><span>--:--</span></div><div class="prayer"><b>العشاء</b><span>--:--</span></div></div>
+      <p class="note" id="prayerStatus">يتم جلب المواقيت من خدمة AlAdhan. قد تختلف الدقائق حسب طريقة الحساب والجهة المحلية؛ راجع تقويم الجهة المختصة في منطقتك.</p>
+    </div>
+  </section>
+
+  <section id="quran">
+    <div class="section-title"><div><h2>القرآن الكريم</h2><p>وَرَتِّلِ الْقُرْآنَ تَرْتِيلًا</p></div></div>
+    <div class="panel">
+      <div class="panel-head"><h3>تصفح السور</h3><div class="quran-controls"><select id="surahSelect" aria-label="اختر السورة"><option value="1">الفاتحة</option></select><button class="btn" id="loadSurah">عرض السورة</button></div></div>
+      <div id="quranStatus" class="status">تحميل قائمة السور...</div>
+      <div id="quranContent" class="quran-text">اختر سورة ثم اضغط «عرض السورة».</div>
+      <p class="note">النص القرآني يُجلب من واجهة AlQuran Cloud. يُرجى اعتماد المصحف المطبوع أو مصدر موثوق عند الحفظ أو الاقتباس.</p>
+    </div>
+  </section>
+
+  <section id="azkar">
+    <div class="section-title"><div><h2>الأذكار</h2><p>اذكر الله في كل وقت</p></div></div>
+    <div class="panel">
+      <div class="panel-head"><h3>أذكار مختارة</h3><select id="zikrType"><option value="all">كل الأذكار</option><option value="morning">الصباح</option><option value="evening">المساء</option><option value="general">أذكار متنوعة</option></select></div>
+      <div class="azkar-list" id="azkarList"></div>
+      <p class="note">هذه مجموعة مختصرة؛ يُستحسن الرجوع إلى كتب الأذكار المحققة لمعرفة الأعداد والأوقات والفضائل الواردة.</p>
+    </div>
+  </section>
+
+  <section id="tasbeeh">
+    <div class="section-title"><div><h2>السبحة الإلكترونية</h2><p>وَاذْكُرُوا اللَّهَ كَثِيرًا</p></div></div>
+    <div class="counter"><div>سُبْحَانَ اللهِ وَبِحَمْدِهِ</div><div class="number" id="count">0</div><button id="countBtn" aria-label="زيادة العداد">＋</button><div style="margin-top:18px"><button class="reset" id="resetBtn">إعادة العداد</button></div></div>
+  </section>
+
+  <section id="hadith">
+    <div class="section-title"><div><h2>من الحديث النبوي</h2><p>أحاديث صحيحة مختارة</p></div></div>
+    <div class="panel">
+      <div class="hadith"><p>«إِنَّمَا الأَعْمَالُ بِالنِّيَّاتِ، وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى»</p><small>صحيح البخاري، حديث 1؛ وصحيح مسلم، حديث 1907.</small></div>
+      <div class="hadith"><p>«مَنْ كَانَ يُؤْمِنُ بِاللَّهِ وَالْيَوْمِ الآخِرِ فَلْيَقُلْ خَيْرًا أَوْ لِيَصْمُتْ»</p><small>صحيح البخاري، حديث 6018؛ وصحيح مسلم، حديث 47.</small></div>
+      <div class="hadith"><p>«لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ»</p><small>صحيح البخاري، حديث 13؛ وصحيح مسلم، حديث 45.</small></div>
+    </div>
+  </section>
+
+  <section id="names">
+    <div class="section-title"><div><h2>أسماء الله الحسنى</h2><p>ولله الأسماء الحسنى فادعوه بها</p></div></div>
+    <div class="panel"><div class="names-grid" id="namesGrid"></div><p class="note">عرض أول مجموعة من الأسماء للتعريف. توجد تفاصيل وخلافات علمية في تعيين سرد الأسماء؛ راجع المصادر العلمية الموثوقة.</p></div>
+  </section>
+
+  <section id="dua">
+    <div class="section-title"><div><h2>أدعية من القرآن والسنة</h2><p>الدعاء عبادة</p></div></div>
+    <div class="panel">
+      <div class="dua">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ. <small>(البقرة: 201)</small></div>
+      <div class="dua">رَبِّ زِدْنِي عِلْمًا. <small>(طه: 114)</small></div>
+      <div class="dua">رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً إِنَّكَ أَنْتَ الْوَهَّابُ. <small>(آل عمران: 8)</small></div>
+      <div class="dua">اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى. <small>صحيح مسلم، حديث 2721.</small></div>
+    </div>
+  </section>
+
+  <section id="calendar">
+    <div class="section-title"><div><h2>التقويم الهجري</h2><p>التاريخ الهجري اليوم</p></div></div>
+    <div class="panel" style="text-align:center"><div style="font:32px 'Amiri';color:var(--green)" id="bigHijri">...</div><p class="note">التاريخ الهجري المعروض يعتمد على تقويم الجهاز (تقويم أم القرى غالبًا في المتصفحات الداعمة)، وقد يختلف عن الرؤية الشرعية المحلية بيوم.</p></div>
+  </section>
+</main>
+<footer><strong>الطريق للهدايا</strong><p>اللهم اجعل هذا العمل خالصًا لوجهك الكريم، وانفع به من يقرأه.<br>المحتوى للتذكير والتيسير، ويُرجى التثبت من النصوص والمواقيت من مصادرها المعتمدة.</p></footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const today = new Date();
+$('gregDate').textContent = new Intl.DateTimeFormat('ar-EG',{dateStyle:'full'}).format(today);
+let hijri = 'غير متاح في هذا المتصفح';
+try { hijri = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{dateStyle:'full'}).format(today); } catch(e) {}
+$('hijriDate').textContent = hijri;
+$('bigHijri').textContent = hijri;
+
+const azkar = [
+ {type:'morning',text:'أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ.',ref:'من أذكار الصباح'},
+ {type:'evening',text:'أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ.',ref:'من أذكار المساء'},
+ {type:'general',text:'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ.',ref:'صحيح البخاري وصحيح مسلم'},
+ {type:'general',text:'أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ.',ref:'ذكر الاستغفار'},
+ {type:'morning',text:'اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ.',ref:'من أذكار الصباح'},
+ {type:'evening',text:'اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ.',ref:'من أذكار المساء'}
+];
+function renderAzkar(){
+ const t=$('zikrType').value;
+ $('azkarList').innerHTML=azkar.filter(z=>t==='all'||z.type===t).map(z=>`<article class="zikr"><div class="arabic">${z.text}</div><small>${z.ref}</small></article>`).join('');
+}
+$('zikrType').addEventListener('change',renderAzkar);renderAzkar();
+
+let count=0;
+$('countBtn').onclick=()=>{$('count').textContent=++count};
+$('resetBtn').onclick=()=>{count=0;$('count').textContent=count};
+
+const names=[['الرَّحْمَن','واسع الرحمة'],['الرَّحِيم','كثير الرحمة'],['المَلِك','المالك المتصرف'],['القُدُّوس','المنزه عن النقائص'],['السَّلَام','السالم من كل نقص'],['المُؤْمِن','واهب الأمان'],['المُهَيْمِن','الرقيب الحافظ'],['العَزِيز','الغالب القوي'],['الجَبَّار','العالي القاهر'],['المُتَكَبِّر','المتعالي عن صفات الخلق'],['الخَالِق','الموجد'],['البَارِئ','المنشئ'],['المُصَوِّر','واهب الصور'],['الغَفَّار','كثير المغفرة'],['القَهَّار','الغالب لكل شيء'],['الوَهَّاب','كثير العطاء']];
+$('namesGrid').innerHTML=names.map(n=>`<div class="name-item"><b>${n[0]}</b><span>${n[1]}</span></div>`).join('');
+
+async function loadPrayer(){
+ const city=$('city').value.trim()||'Suez';
+ $('prayerStatus').textContent='جارٍ تحميل المواقيت...';
+ try{
+  const d=new Date();
+  const url=`https://api.aladhan.com/v1/timingsByCity/${d.getDate()}-${d.getMonth()+1}-${d.getFullYear()}?city=${encodeURIComponent(city)}&country=Egypt&method=5`;
+  const res=await fetch(url); if(!res.ok) throw new Error('network');
+  const json=await res.json(); if(json.code!==200) throw new Error('api');
+  const t=json.data.timings;
+  const items=[['الفجر',t.Fajr],['الشروق',t.Sunrise],['الظهر',t.Dhuhr],['العصر',t.Asr],['المغرب',t.Maghrib],['العشاء',t.Isha]];
+  $('prayerTimes').innerHTML=items.map(x=>`<div class="prayer"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+  $('prayerStatus').textContent=`المواقيت لمدينة ${city}. طريقة الحساب: الهيئة المصرية العامة للمساحة (5).`;
+ }catch(e){$('prayerStatus').textContent='تعذر تحميل المواقيت. تحقق من الإنترنت واسم المدينة، أو راجع موقع AlAdhan مباشرة.'}
+}
+$('loadPrayer').onclick=loadPrayer;loadPrayer();
+
+async function loadSurahList(){
+ try{
+  const r=await fetch('https://api.alquran.cloud/v1/surah');const j=await r.json();
+  if(j.code!==200) throw new Error();
+  $('surahSelect').innerHTML=j.data.map(s=>`<option value="${s.number}">${s.number}. ${s.name}</option>`).join('');
+  $('quranStatus').textContent='اختر سورة من القائمة لعرض آياتها.';
+ }catch(e){$('quranStatus').textContent='تعذر تحميل قائمة السور. تحقق من اتصال الإنترنت.'}
+}
+async function loadSurah(){
+ const n=$('surahSelect').value;$('quranStatus').textContent='جارٍ تحميل السورة...';$('quranContent').innerHTML='';
+ try{
+  const r=await fetch(`https://api.alquran.cloud/v1/surah/${n}`);const j=await r.json();
+  if(j.code!==200) throw new Error();
+  $('quranContent').innerHTML=j.data.ayahs.map(a=>`<div class="ayah">${a.text} <span class="ayah-num">۞ ${a.numberInSurah}</span></div>`).join('');
+  $('quranStatus').textContent=`${j.data.name} · ${j.data.numberOfAyahs} آية`;
+ }catch(e){$('quranStatus').textContent='تعذر تحميل السورة. تحقق من الإنترنت.'}
+}
+$('loadSurah').onclick=loadSurah;loadSurahList();
+</script>
+</body>
+</html>
